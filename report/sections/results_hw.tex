@@ -1,25 +1,87 @@
 \section{Results: IBM hardware}\label{sec:results-hw}
-\todo{W5 (after H3 and S3). Hardware vs.\ idle-aware twin vs.\ plain twin vs.\ theory.
-Does iterative QPE still win? Which twin predicts the hardware better?}
+% DRAFT by an AI agent (2026-12-17); a human must check every sentence against the
+% results files before submission. Numbers: results/hw_ibm_fez_20261217_152332_*
+% (main run), ..._150813_* (first run, dead qubit), ..._150124_* (smoke test); computed
+% by scripts/tables.py, scripts/summarize.py and the analysis logged in AGENTS.md (S3).
+
+We ran the core suite (both methods, $t=2,\dots,6$, three test phases, 4000 shots each,
+plus readout-calibration circuits) on \texttt{ibm\_fez} on 17 December 2026, in a
+single job. All circuits shared one patch of seven physical qubits, chosen from that
+day's calibration data. Iterative QPE used two of them; standard QPE used $t+1$.
+Table~\ref{tab:hw-res} lists the compiled circuits. At $t=6$, standard QPE needs 95
+two-qubit gates on 7 qubits and iterative QPE 11 on 2 qubits, but iterative QPE's
+circuit takes about four times longer per shot (34.7 vs.\ 8.1\,\textmu s) because of
+its ten mid-circuit measurements and resets.
+
+\paragraph{Iterative QPE is more accurate from $t=3$ on.}
+Figure~\ref{fig:hardware} and Table~\ref{tab:hw-acc} show the main result. For the
+exact phase, iterative QPE finds the right answer with probability 0.985, 0.909, 0.841,
+0.839 and 0.768 for $t=2,\dots,6$; standard QPE with 0.958, 0.848, 0.736, 0.679 and
+0.488. The gap grows with $t$, from 0.06 at $t=3$ to 0.28 at $t=6$. For the two phases
+that are not on the grid, the noiseless ceiling is lower (about 0.68 and 0.41), and
+iterative QPE is ahead from $t=4$ on (third phase: by 0.06 to 0.12; half-bin phase: by
+0.08 at $t=4$ and 0.09 at $t=6$, but only 0.02 at $t=5$). At $t=2$ the two methods are equal within our
+uncertainty; for the half-bin phase standard QPE is ahead by 0.03.
+
+\paragraph{How sure are we?}
+The error bars in Fig.~\ref{fig:hardware} show shot noise only (binomial standard error,
+about 0.008). A second, independent hardware run of the same iterative circuits, 15
+minutes earlier, reproduced every iterative-QPE value to within 0.03 (mean difference
+0.009). This drift between runs is larger than shot noise, so we only call a difference
+real if it is clearly larger than about 0.03. By that standard iterative QPE is ahead
+for the exact phase from $t=3$ on, for the third phase from $t=4$ on, and for the
+half-bin phase at $t=4$ and $t=6$; the other differences are within run-to-run drift. This is
+one device on one day; we did not repeat the run on another backend.
+
+\paragraph{The digital twin.}
+After the run we simulated the exact compiled circuits with a noise model built from
+that day's calibration, with and without the extra noise on idle qubits that we insert
+during mid-circuit measurement and feed-forward (Section~\ref{sec:methods}). Both twins
+are too optimistic: over all 15 points per method they overestimate P(correct) on
+average by 0.08 for standard QPE and by 0.05 (with idle noise) or 0.08 (without) for
+iterative QPE. Adding idle noise makes the twin a better predictor for iterative QPE
+(root-mean-square error 0.059 instead of 0.095). For standard QPE, which has no
+mid-circuit measurements, both twins are identical (RMS error 0.096). So the twin gets
+the ranking of the two methods right, but the device is noisier than its calibration
+data suggest, for both methods.
+\todo{human: say what may explain the remaining gap (crosstalk, drift since
+calibration, leakage, our assumed 1\,\textmu s feed-forward latency); do not claim a
+cause we did not test.}
+
+\paragraph{A first run that failed, and why.}
+Our first core run, about 15 minutes before the main one, used a patch that included
+qubit 72. IBM's calibration that day listed this qubit as broken (single-qubit and
+two-qubit gate errors of 1, readout error 0.30), and our own calibration circuits read a
+prepared $|1\rangle$ on it as 0 in 53\% of shots. Our qubit-selection code did not check
+for this, and standard QPE used the qubit from $t=3$ on. Its success probability fell to
+0.16 at $t=4$ and 0.08 at $t=6$, barely above random guessing at large $t$. Iterative
+QPE, which did not use the qubit, gave the same results as in the main run. We fixed the
+selection code to skip broken qubits and couplers and repeated the run. We report the
+first run because it shows how a single bad qubit can decide a comparison like this one,
+and the method with more qubits is the more exposed one.
 
 \begin{figure}[t]
   \centering
   \maybefig{hardware_\hwbackend}{\linewidth}
-  \caption{Hardware (solid, binomial error bars) vs.\ digital twin with and without idle
-  noise vs.\ theory.}
+  \caption{\texttt{ibm\_fez}, 4000 shots per point. Solid: hardware, with binomial
+  standard errors. Dashed / dotted: digital twin with / without idle noise, from the
+  same day's calibration. Crosses: Aer simulation with the stored \texttt{ibm\_fez}
+  noise model plus idle noise. Grey: noiseless theory. Right: mean distance of wrong
+  answers from the true phase, in grid steps.}
   \label{fig:hardware}
 \end{figure}
 
 \begin{table}[t]
   \centering\small
-  \caption{P(correct) on \hwname{} (standard error in the last digit).}
+  \caption{P(correct) on \hwname{} (shot-noise standard error in the last digit), the
+  idle-aware digital twin, and noiseless theory.}
   \label{tab:hw-acc}
   \maybetable{accuracy_\hwbackend}
 \end{table}
 
 \begin{table}[t]
   \centering\small
-  \caption{Compiled circuits as run on hardware (exact phase).}
+  \caption{Compiled circuits as run on \texttt{ibm\_fez} (exact phase).}
   \label{tab:hw-res}
   \maybetable{resources_\hwbackend}
 \end{table}

@@ -50,15 +50,14 @@ For each method and t = 2…6, at three phases per t (`exact`: representable wit
    **gate errors** (more qubits plus SWAPs), IPE to **waiting time** during mid-circuit
    measurements. We added that waiting-time noise to the simulator ourselves, because
    Qiskit's scheduler can't add it to circuits with feed-forward.
-3. **Real IBM hardware.** *Status: first run done on `ibm_fez` (2026-12-17,
-   `results/hw_ibm_fez_20261217_150813_*`); **rerun needed for standard QPE**.* IPE
-   (only healthy qubits 58, 71) gets P(correct), exact phase, 0.99 → 0.77 for t = 2 → 6.
-   Standard QPE falls to 0.16 at t = 4 and 0.08 at t = 6, but those numbers are not a fair
-   test: the shared patch contained qubit 72, which IBM's own calibration reported as
-   broken (sx and CZ errors 1.0, readout 0.30), and QPE circuits used it from t = 3
-   on (the initial layout puts an ancilla there). `choose_patch` now skips broken qubits/couplers (task S7); rerun `core` (H3b).
-   Twins: the idle-aware twin predicts IPE better than the plain twin (RMS 0.056 vs
-   0.092 in P(correct); both still too optimistic by +0.05 / +0.08).
+3. **Real IBM hardware.** *Status: done ✅ on `ibm_fez` (2026-12-17,
+   `results/hw_ibm_fez_20261217_152332_*`).* IPE beats standard QPE on hardware too:
+   exact phase P(correct) at t = 6 is 0.77 vs 0.49; gaps larger than the ≈ 0.03
+   run-to-run drift for exact t ≥ 3, third t ≥ 4, half-bin t = 4, 6; tie at t = 2. The
+   idle-aware digital twin predicts IPE better than the plain twin (RMS 0.059 vs 0.095),
+   but both twins are optimistic for both methods (+0.05 to +0.08). A first run
+   (`..._150813_*`) put standard QPE on qubit 72, which IBM listed as broken; fixed in
+   `choose_patch` (S7) and reported as a limitation.
 
 ### A.4 Hardware run (human-only steps)
 Only a human with an IBM Quantum account can do these. Agents must never submit jobs
