@@ -1,0 +1,1405 @@
+{
+ "backend": "ibm_fez",
+ "stamp": "20261217_150813",
+ "shots": 4000,
+ "suites": [
+  "core"
+ ],
+ "seed": 1234,
+ "optimization_level": 3,
+ "dd": false,
+ "job_ids": [
+  "dci6mnpkg2os73ej5040"
+ ],
+ "dry_run": false,
+ "entries": [
+  {
+   "kind": "qpe",
+   "method": "qpe",
+   "t": 2,
+   "phi": 0.5,
+   "phase_name": "exact",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 3,
+    "depth": 21,
+    "two_qubit_gates": 6,
+    "mid_circuit_measure_or_reset": 0,
+    "ops": {
+     "rz": 7,
+     "sx": 12,
+     "x": 1,
+     "cz": 6,
+     "measure": 2
+    },
+    "est_duration_us": 2.26,
+    "physical_qubits": [
+     58,
+     71,
+     70
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 0,
+   "job": 0,
+   "pos": 0
+  },
+  {
+   "kind": "qpe",
+   "method": "ipe",
+   "t": 2,
+   "phi": 0.5,
+   "phase_name": "exact",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 2,
+    "depth": 11,
+    "two_qubit_gates": 1,
+    "mid_circuit_measure_or_reset": 2,
+    "ops": {
+     "measure": 2,
+     "reset": 1,
+     "rz": 5,
+     "sx": 2,
+     "cz": 1,
+     "if_else": 1,
+     "x": 1
+    },
+    "est_duration_us": 6.120000000000001,
+    "physical_qubits": [
+     58,
+     71
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 1,
+   "job": 0,
+   "pos": 1
+  },
+  {
+   "kind": "qpe",
+   "method": "qpe",
+   "t": 2,
+   "phi": 0.3333333333333333,
+   "phase_name": "third",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 3,
+    "depth": 33,
+    "two_qubit_gates": 7,
+    "mid_circuit_measure_or_reset": 0,
+    "ops": {
+     "rz": 18,
+     "sx": 18,
+     "cz": 7,
+     "measure": 2
+    },
+    "est_duration_us": 2.448,
+    "physical_qubits": [
+     58,
+     71,
+     70
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 2,
+   "job": 0,
+   "pos": 2
+  },
+  {
+   "kind": "qpe",
+   "method": "ipe",
+   "t": 2,
+   "phi": 0.3333333333333333,
+   "phase_name": "third",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 2,
+    "depth": 25,
+    "two_qubit_gates": 4,
+    "mid_circuit_measure_or_reset": 2,
+    "ops": {
+     "rz": 14,
+     "sx": 12,
+     "cz": 4,
+     "measure": 2,
+     "reset": 1,
+     "if_else": 1
+    },
+    "est_duration_us": 6.468000000000001,
+    "physical_qubits": [
+     58,
+     71
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 3,
+   "job": 0,
+   "pos": 3
+  },
+  {
+   "kind": "qpe",
+   "method": "qpe",
+   "t": 2,
+   "phi": 0.625,
+   "phase_name": "halfbin",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 3,
+    "depth": 33,
+    "two_qubit_gates": 7,
+    "mid_circuit_measure_or_reset": 0,
+    "ops": {
+     "rz": 18,
+     "sx": 18,
+     "cz": 7,
+     "measure": 2
+    },
+    "est_duration_us": 2.448,
+    "physical_qubits": [
+     58,
+     71,
+     70
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 4,
+   "job": 0,
+   "pos": 4
+  },
+  {
+   "kind": "qpe",
+   "method": "ipe",
+   "t": 2,
+   "phi": 0.625,
+   "phase_name": "halfbin",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 2,
+    "depth": 25,
+    "two_qubit_gates": 4,
+    "mid_circuit_measure_or_reset": 2,
+    "ops": {
+     "rz": 14,
+     "sx": 12,
+     "cz": 4,
+     "measure": 2,
+     "reset": 1,
+     "if_else": 1
+    },
+    "est_duration_us": 6.468000000000001,
+    "physical_qubits": [
+     58,
+     71
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 5,
+   "job": 0,
+   "pos": 5
+  },
+  {
+   "kind": "qpe",
+   "method": "qpe",
+   "t": 3,
+   "phi": 0.625,
+   "phase_name": "exact",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 4,
+    "depth": 56,
+    "two_qubit_gates": 13,
+    "mid_circuit_measure_or_reset": 0,
+    "ops": {
+     "rz": 29,
+     "sx": 32,
+     "cz": 13,
+     "x": 2,
+     "measure": 3
+    },
+    "est_duration_us": 3.1279999999999992,
+    "physical_qubits": [
+     71,
+     70,
+     58,
+     72
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 6,
+   "job": 0,
+   "pos": 6
+  },
+  {
+   "kind": "qpe",
+   "method": "ipe",
+   "t": 3,
+   "phi": 0.625,
+   "phase_name": "exact",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 2,
+    "depth": 35,
+    "two_qubit_gates": 5,
+    "mid_circuit_measure_or_reset": 4,
+    "ops": {
+     "rz": 19,
+     "sx": 14,
+     "cz": 5,
+     "measure": 3,
+     "reset": 2,
+     "if_else": 3
+    },
+    "est_duration_us": 11.928,
+    "physical_qubits": [
+     58,
+     71
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 7,
+   "job": 0,
+   "pos": 7
+  },
+  {
+   "kind": "qpe",
+   "method": "qpe",
+   "t": 3,
+   "phi": 0.3333333333333333,
+   "phase_name": "third",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 4,
+    "depth": 61,
+    "two_qubit_gates": 14,
+    "mid_circuit_measure_or_reset": 0,
+    "ops": {
+     "rz": 32,
+     "sx": 36,
+     "cz": 14,
+     "x": 1,
+     "measure": 3
+    },
+    "est_duration_us": 3.2599999999999993,
+    "physical_qubits": [
+     71,
+     70,
+     58,
+     72
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 8,
+   "job": 0,
+   "pos": 8
+  },
+  {
+   "kind": "qpe",
+   "method": "ipe",
+   "t": 3,
+   "phi": 0.3333333333333333,
+   "phase_name": "third",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 2,
+    "depth": 40,
+    "two_qubit_gates": 6,
+    "mid_circuit_measure_or_reset": 4,
+    "ops": {
+     "rz": 22,
+     "sx": 18,
+     "cz": 6,
+     "measure": 3,
+     "reset": 2,
+     "if_else": 3
+    },
+    "est_duration_us": 12.044000000000002,
+    "physical_qubits": [
+     58,
+     71
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 9,
+   "job": 0,
+   "pos": 9
+  },
+  {
+   "kind": "qpe",
+   "method": "qpe",
+   "t": 3,
+   "phi": 0.6875,
+   "phase_name": "halfbin",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 4,
+    "depth": 62,
+    "two_qubit_gates": 14,
+    "mid_circuit_measure_or_reset": 0,
+    "ops": {
+     "rz": 34,
+     "sx": 36,
+     "cz": 14,
+     "x": 1,
+     "measure": 3
+    },
+    "est_duration_us": 3.2599999999999993,
+    "physical_qubits": [
+     71,
+     70,
+     58,
+     72
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 10,
+   "job": 0,
+   "pos": 10
+  },
+  {
+   "kind": "qpe",
+   "method": "ipe",
+   "t": 3,
+   "phi": 0.6875,
+   "phase_name": "halfbin",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 2,
+    "depth": 40,
+    "two_qubit_gates": 6,
+    "mid_circuit_measure_or_reset": 4,
+    "ops": {
+     "rz": 24,
+     "sx": 18,
+     "cz": 6,
+     "measure": 3,
+     "reset": 2,
+     "if_else": 3
+    },
+    "est_duration_us": 12.044000000000002,
+    "physical_qubits": [
+     58,
+     71
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 11,
+   "job": 0,
+   "pos": 11
+  },
+  {
+   "kind": "qpe",
+   "method": "qpe",
+   "t": 4,
+   "phi": 0.6875,
+   "phase_name": "exact",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 5,
+    "depth": 88,
+    "two_qubit_gates": 32,
+    "mid_circuit_measure_or_reset": 0,
+    "ops": {
+     "sx": 66,
+     "rz": 48,
+     "cz": 32,
+     "x": 3,
+     "measure": 4
+    },
+    "est_duration_us": 4.404000000000001,
+    "physical_qubits": [
+     58,
+     71,
+     70,
+     72,
+     51
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 12,
+   "job": 0,
+   "pos": 12
+  },
+  {
+   "kind": "qpe",
+   "method": "ipe",
+   "t": 4,
+   "phi": 0.6875,
+   "phase_name": "exact",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 2,
+    "depth": 51,
+    "two_qubit_gates": 7,
+    "mid_circuit_measure_or_reset": 6,
+    "ops": {
+     "rz": 30,
+     "sx": 20,
+     "cz": 7,
+     "measure": 4,
+     "reset": 3,
+     "if_else": 6
+    },
+    "est_duration_us": 18.504,
+    "physical_qubits": [
+     58,
+     71
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 13,
+   "job": 0,
+   "pos": 13
+  },
+  {
+   "kind": "qpe",
+   "method": "qpe",
+   "t": 4,
+   "phi": 0.3333333333333333,
+   "phase_name": "third",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 5,
+    "depth": 92,
+    "two_qubit_gates": 33,
+    "mid_circuit_measure_or_reset": 0,
+    "ops": {
+     "sx": 72,
+     "rz": 49,
+     "cz": 33,
+     "x": 2,
+     "measure": 4
+    },
+    "est_duration_us": 4.52,
+    "physical_qubits": [
+     58,
+     71,
+     70,
+     72,
+     51
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 14,
+   "job": 0,
+   "pos": 14
+  },
+  {
+   "kind": "qpe",
+   "method": "ipe",
+   "t": 4,
+   "phi": 0.3333333333333333,
+   "phase_name": "third",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 2,
+    "depth": 56,
+    "two_qubit_gates": 8,
+    "mid_circuit_measure_or_reset": 6,
+    "ops": {
+     "rz": 33,
+     "sx": 24,
+     "cz": 8,
+     "measure": 4,
+     "reset": 3,
+     "if_else": 6
+    },
+    "est_duration_us": 18.62,
+    "physical_qubits": [
+     58,
+     71
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 15,
+   "job": 0,
+   "pos": 15
+  },
+  {
+   "kind": "qpe",
+   "method": "qpe",
+   "t": 4,
+   "phi": 0.71875,
+   "phase_name": "halfbin",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 5,
+    "depth": 94,
+    "two_qubit_gates": 33,
+    "mid_circuit_measure_or_reset": 0,
+    "ops": {
+     "sx": 72,
+     "rz": 51,
+     "cz": 33,
+     "x": 2,
+     "measure": 4
+    },
+    "est_duration_us": 4.52,
+    "physical_qubits": [
+     58,
+     71,
+     70,
+     72,
+     51
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 16,
+   "job": 0,
+   "pos": 16
+  },
+  {
+   "kind": "qpe",
+   "method": "ipe",
+   "t": 4,
+   "phi": 0.71875,
+   "phase_name": "halfbin",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 2,
+    "depth": 56,
+    "two_qubit_gates": 8,
+    "mid_circuit_measure_or_reset": 6,
+    "ops": {
+     "rz": 33,
+     "sx": 24,
+     "cz": 8,
+     "measure": 4,
+     "reset": 3,
+     "if_else": 6
+    },
+    "est_duration_us": 18.62,
+    "physical_qubits": [
+     58,
+     71
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 17,
+   "job": 0,
+   "pos": 17
+  },
+  {
+   "kind": "qpe",
+   "method": "qpe",
+   "t": 5,
+   "phi": 0.6875,
+   "phase_name": "exact",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 6,
+    "depth": 116,
+    "two_qubit_gates": 47,
+    "mid_circuit_measure_or_reset": 0,
+    "ops": {
+     "rz": 64,
+     "sx": 101,
+     "cz": 47,
+     "x": 5,
+     "measure": 5
+    },
+    "est_duration_us": 5.288000000000002,
+    "physical_qubits": [
+     71,
+     70,
+     58,
+     72,
+     51,
+     69
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 18,
+   "job": 0,
+   "pos": 18
+  },
+  {
+   "kind": "qpe",
+   "method": "ipe",
+   "t": 5,
+   "phi": 0.6875,
+   "phase_name": "exact",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 2,
+    "depth": 59,
+    "two_qubit_gates": 7,
+    "mid_circuit_measure_or_reset": 8,
+    "ops": {
+     "measure": 5,
+     "reset": 4,
+     "rz": 36,
+     "sx": 20,
+     "cz": 7,
+     "if_else": 10
+    },
+    "est_duration_us": 25.847999999999995,
+    "physical_qubits": [
+     58,
+     71
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 19,
+   "job": 0,
+   "pos": 19
+  },
+  {
+   "kind": "qpe",
+   "method": "qpe",
+   "t": 5,
+   "phi": 0.3333333333333333,
+   "phase_name": "third",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 6,
+    "depth": 130,
+    "two_qubit_gates": 48,
+    "mid_circuit_measure_or_reset": 0,
+    "ops": {
+     "rz": 79,
+     "sx": 107,
+     "cz": 48,
+     "x": 4,
+     "measure": 5
+    },
+    "est_duration_us": 5.500000000000002,
+    "physical_qubits": [
+     71,
+     70,
+     58,
+     72,
+     51,
+     69
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 20,
+   "job": 0,
+   "pos": 20
+  },
+  {
+   "kind": "qpe",
+   "method": "ipe",
+   "t": 5,
+   "phi": 0.3333333333333333,
+   "phase_name": "third",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 2,
+    "depth": 73,
+    "two_qubit_gates": 10,
+    "mid_circuit_measure_or_reset": 8,
+    "ops": {
+     "rz": 43,
+     "sx": 30,
+     "cz": 10,
+     "measure": 5,
+     "reset": 4,
+     "if_else": 10
+    },
+    "est_duration_us": 26.195999999999998,
+    "physical_qubits": [
+     58,
+     71
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 21,
+   "job": 0,
+   "pos": 21
+  },
+  {
+   "kind": "qpe",
+   "method": "qpe",
+   "t": 5,
+   "phi": 0.703125,
+   "phase_name": "halfbin",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 6,
+    "depth": 131,
+    "two_qubit_gates": 48,
+    "mid_circuit_measure_or_reset": 0,
+    "ops": {
+     "rz": 81,
+     "sx": 107,
+     "cz": 48,
+     "x": 4,
+     "measure": 5
+    },
+    "est_duration_us": 5.500000000000002,
+    "physical_qubits": [
+     71,
+     70,
+     58,
+     72,
+     51,
+     69
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 22,
+   "job": 0,
+   "pos": 22
+  },
+  {
+   "kind": "qpe",
+   "method": "ipe",
+   "t": 5,
+   "phi": 0.703125,
+   "phase_name": "halfbin",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 2,
+    "depth": 73,
+    "two_qubit_gates": 10,
+    "mid_circuit_measure_or_reset": 8,
+    "ops": {
+     "rz": 43,
+     "sx": 30,
+     "cz": 10,
+     "measure": 5,
+     "reset": 4,
+     "if_else": 10
+    },
+    "est_duration_us": 26.195999999999998,
+    "physical_qubits": [
+     58,
+     71
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 23,
+   "job": 0,
+   "pos": 23
+  },
+  {
+   "kind": "qpe",
+   "method": "qpe",
+   "t": 6,
+   "phi": 0.703125,
+   "phase_name": "exact",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 7,
+    "depth": 173,
+    "two_qubit_gates": 75,
+    "mid_circuit_measure_or_reset": 0,
+    "ops": {
+     "rz": 105,
+     "sx": 162,
+     "cz": 75,
+     "x": 4,
+     "measure": 6
+    },
+    "est_duration_us": 7.108000000000006,
+    "physical_qubits": [
+     70,
+     69,
+     71,
+     58,
+     72,
+     51,
+     73
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 24,
+   "job": 0,
+   "pos": 24
+  },
+  {
+   "kind": "qpe",
+   "method": "ipe",
+   "t": 6,
+   "phi": 0.703125,
+   "phase_name": "exact",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 2,
+    "depth": 86,
+    "two_qubit_gates": 11,
+    "mid_circuit_measure_or_reset": 10,
+    "ops": {
+     "rz": 51,
+     "sx": 32,
+     "cz": 11,
+     "measure": 6,
+     "reset": 5,
+     "if_else": 15
+    },
+    "est_duration_us": 34.655999999999985,
+    "physical_qubits": [
+     58,
+     71
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 25,
+   "job": 0,
+   "pos": 25
+  },
+  {
+   "kind": "qpe",
+   "method": "qpe",
+   "t": 6,
+   "phi": 0.3333333333333333,
+   "phase_name": "third",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 7,
+    "depth": 175,
+    "two_qubit_gates": 76,
+    "mid_circuit_measure_or_reset": 0,
+    "ops": {
+     "rz": 105,
+     "sx": 166,
+     "cz": 76,
+     "x": 3,
+     "measure": 6
+    },
+    "est_duration_us": 7.2160000000000055,
+    "physical_qubits": [
+     70,
+     69,
+     71,
+     58,
+     72,
+     51,
+     73
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 26,
+   "job": 0,
+   "pos": 26
+  },
+  {
+   "kind": "qpe",
+   "method": "ipe",
+   "t": 6,
+   "phi": 0.3333333333333333,
+   "phase_name": "third",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 2,
+    "depth": 91,
+    "two_qubit_gates": 12,
+    "mid_circuit_measure_or_reset": 10,
+    "ops": {
+     "rz": 56,
+     "sx": 36,
+     "cz": 12,
+     "measure": 6,
+     "reset": 5,
+     "if_else": 15
+    },
+    "est_duration_us": 34.771999999999984,
+    "physical_qubits": [
+     58,
+     71
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 27,
+   "job": 0,
+   "pos": 27
+  },
+  {
+   "kind": "qpe",
+   "method": "qpe",
+   "t": 6,
+   "phi": 0.7109375,
+   "phase_name": "halfbin",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 7,
+    "depth": 175,
+    "two_qubit_gates": 76,
+    "mid_circuit_measure_or_reset": 0,
+    "ops": {
+     "rz": 105,
+     "sx": 166,
+     "cz": 76,
+     "x": 3,
+     "measure": 6
+    },
+    "est_duration_us": 7.2160000000000055,
+    "physical_qubits": [
+     70,
+     69,
+     71,
+     58,
+     72,
+     51,
+     73
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 28,
+   "job": 0,
+   "pos": 28
+  },
+  {
+   "kind": "qpe",
+   "method": "ipe",
+   "t": 6,
+   "phi": 0.7109375,
+   "phase_name": "halfbin",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 2,
+    "depth": 91,
+    "two_qubit_gates": 12,
+    "mid_circuit_measure_or_reset": 10,
+    "ops": {
+     "rz": 56,
+     "sx": 36,
+     "cz": 12,
+     "measure": 6,
+     "reset": 5,
+     "if_else": 15
+    },
+    "est_duration_us": 34.771999999999984,
+    "physical_qubits": [
+     58,
+     71
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 29,
+   "job": 0,
+   "pos": 29
+  },
+  {
+   "kind": "cal",
+   "prep": 0,
+   "qubits": [
+    51,
+    58,
+    69,
+    70,
+    71,
+    72,
+    73
+   ],
+   "pub_index": 30,
+   "job": 0,
+   "pos": 30
+  },
+  {
+   "kind": "cal",
+   "prep": 1,
+   "qubits": [
+    51,
+    58,
+    69,
+    70,
+    71,
+    72,
+    73
+   ],
+   "pub_index": 31,
+   "job": 0,
+   "pos": 31
+  },
+  {
+   "kind": "cal_twice",
+   "prep": 0,
+   "qubits": [
+    51,
+    58,
+    69,
+    70,
+    71,
+    72,
+    73
+   ],
+   "pub_index": 32,
+   "job": 0,
+   "pos": 32
+  },
+  {
+   "kind": "cal_twice",
+   "prep": 1,
+   "qubits": [
+    51,
+    58,
+    69,
+    70,
+    71,
+    72,
+    73
+   ],
+   "pub_index": 33,
+   "job": 0,
+   "pos": 33
+  }
+ ],
+ "calibration": {
+  "51": {
+   "t1": 5.1237788332741416e-05,
+   "t2": 5.372467463674979e-05,
+   "readout_error": 0.03466796875,
+   "measure_duration": 1.66e-06,
+   "sx_error": 0.0002500229811799136
+  },
+  "58": {
+   "t1": 0.00016531456685411777,
+   "t2": 0.00013685710597787512,
+   "readout_error": 0.0040283203125,
+   "measure_duration": 1.66e-06,
+   "sx_error": 0.00038640122179502834
+  },
+  "69": {
+   "t1": 0.00015719414914417947,
+   "t2": 5.979969307081993e-05,
+   "readout_error": 0.01513671875,
+   "measure_duration": 1.66e-06,
+   "sx_error": 0.0002500400388456121
+  },
+  "70": {
+   "t1": 6.0618287529488765e-05,
+   "t2": 7.214947197908229e-05,
+   "readout_error": 0.00439453125,
+   "measure_duration": 1.66e-06,
+   "sx_error": 0.00027408031317046277
+  },
+  "71": {
+   "t1": 0.00022356797184552114,
+   "t2": 0.00014280513221507656,
+   "readout_error": 0.0042724609375,
+   "measure_duration": 1.66e-06,
+   "sx_error": 0.00032337118054641964
+  },
+  "72": {
+   "t1": 1.908434531716387e-05,
+   "t2": null,
+   "readout_error": 0.3009033203125,
+   "measure_duration": 1.66e-06,
+   "sx_error": 1.0
+  },
+  "73": {
+   "t1": 0.00012485546219537266,
+   "t2": 6.695115101432163e-05,
+   "readout_error": 0.0450439453125,
+   "measure_duration": 1.66e-06,
+   "sx_error": 0.0003141382656494561
+  },
+  "cz_errors": {
+   "51-58": 0.0024621207480103324,
+   "58-51": 0.0024621207480103324,
+   "58-71": 0.0017809652750862826,
+   "69-70": 0.004274756184006717,
+   "70-69": 0.004274756184006717,
+   "70-71": 0.002718587621351215,
+   "71-58": 0.0017809652750862826,
+   "71-70": 0.002718587621351215,
+   "71-72": 1.0,
+   "72-71": 1.0,
+   "72-73": 1.0,
+   "73-72": 1.0
+  }
+ }
+}

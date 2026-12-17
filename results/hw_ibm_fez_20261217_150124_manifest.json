@@ -1,0 +1,177 @@
+{
+ "backend": "ibm_fez",
+ "stamp": "20261217_150124",
+ "shots": 4000,
+ "suites": [
+  "smoke"
+ ],
+ "seed": 1234,
+ "optimization_level": 3,
+ "dd": false,
+ "job_ids": [
+  "dci6jhcs3rfc73b94g9g"
+ ],
+ "dry_run": false,
+ "entries": [
+  {
+   "kind": "qpe",
+   "method": "qpe",
+   "t": 2,
+   "phi": 0.5,
+   "phase_name": "exact",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 3,
+    "depth": 21,
+    "two_qubit_gates": 6,
+    "mid_circuit_measure_or_reset": 0,
+    "ops": {
+     "rz": 7,
+     "sx": 12,
+     "x": 1,
+     "cz": 6,
+     "measure": 2
+    },
+    "est_duration_us": 2.26,
+    "physical_qubits": [
+     58,
+     71,
+     70
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 0,
+   "job": 0,
+   "pos": 0
+  },
+  {
+   "kind": "qpe",
+   "method": "ipe",
+   "t": 2,
+   "phi": 0.5,
+   "phase_name": "exact",
+   "kwargs": {
+    "power_mode": "native"
+   },
+   "resources": {
+    "n_qubits": 2,
+    "depth": 11,
+    "two_qubit_gates": 1,
+    "mid_circuit_measure_or_reset": 2,
+    "ops": {
+     "measure": 2,
+     "reset": 1,
+     "rz": 5,
+     "sx": 2,
+     "cz": 1,
+     "if_else": 1,
+     "x": 1
+    },
+    "est_duration_us": 6.120000000000001,
+    "physical_qubits": [
+     58,
+     71
+    ]
+   },
+   "patch": [
+    71,
+    58,
+    70,
+    72,
+    51,
+    69,
+    73
+   ],
+   "pub_index": 1,
+   "job": 0,
+   "pos": 1
+  },
+  {
+   "kind": "cal",
+   "prep": 0,
+   "qubits": [
+    58,
+    70,
+    71
+   ],
+   "pub_index": 2,
+   "job": 0,
+   "pos": 2
+  },
+  {
+   "kind": "cal",
+   "prep": 1,
+   "qubits": [
+    58,
+    70,
+    71
+   ],
+   "pub_index": 3,
+   "job": 0,
+   "pos": 3
+  },
+  {
+   "kind": "cal_twice",
+   "prep": 0,
+   "qubits": [
+    58,
+    70,
+    71
+   ],
+   "pub_index": 4,
+   "job": 0,
+   "pos": 4
+  },
+  {
+   "kind": "cal_twice",
+   "prep": 1,
+   "qubits": [
+    58,
+    70,
+    71
+   ],
+   "pub_index": 5,
+   "job": 0,
+   "pos": 5
+  }
+ ],
+ "calibration": {
+  "58": {
+   "t1": 0.00016531456685411777,
+   "t2": 0.00013685710597787512,
+   "readout_error": 0.0040283203125,
+   "measure_duration": 1.66e-06,
+   "sx_error": 0.00038640122179502834
+  },
+  "70": {
+   "t1": 6.0618287529488765e-05,
+   "t2": 7.214947197908229e-05,
+   "readout_error": 0.00439453125,
+   "measure_duration": 1.66e-06,
+   "sx_error": 0.00027408031317046277
+  },
+  "71": {
+   "t1": 0.00022356797184552114,
+   "t2": 0.00014280513221507656,
+   "readout_error": 0.0042724609375,
+   "measure_duration": 1.66e-06,
+   "sx_error": 0.00032337118054641964
+  },
+  "cz_errors": {
+   "58-71": 0.0017809652750862826,
+   "70-71": 0.002718587621351215,
+   "71-58": 0.0017809652750862826,
+   "71-70": 0.002718587621351215
+  }
+ }
+}
