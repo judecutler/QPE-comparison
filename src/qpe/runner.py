@@ -49,7 +49,8 @@ class Job:
         return f"{self.method}_t{self.t}_phi{self.phi:.6f}{extra}"
 
 
-def choose_patch(backend, size: int = 7) -> list[int]:
+def choose_patch(backend, size: int = 7, max_readout: float = 0.1, max_1q: float = 0.01,
+                 max_2q: float = 0.05) -> list[int]:
     """Pick one connected patch of physical qubits that every method will share.
 
     patch[0] is the system qubit: the qubit whose own readout error plus the best
@@ -58,6 +59,11 @@ def choose_patch(backend, size: int = 7) -> list[int]:
     patch[1:1+deg] are direct neighbours of the system qubit.
     Using one patch removes "which qubits did the transpiler pick" as a confounder
     when comparing methods.
+
+    Broken qubits and couplers are never used: a qubit is skipped if its reported
+    readout error is >= ``max_readout`` or its sx error >= ``max_1q``, and a coupler
+    if its two-qubit error >= ``max_2q``. (On 2026-12-17 ibm_fez reported qubit 72
+    with sx and CZ errors of 1.0; the old breadth-first fill put an ancilla on it.)
     """
     tgt = backend.target
     cmap = backend.coupling_map
@@ -67,29 +73,47 @@ def choose_patch(backend, size: int = 7) -> list[int]:
         ip = tgt["measure"].get((q,))
         return ip.error if ip is not None and ip.error is not None else 1.0
 
+    def e1(q):
+        if "sx" not in tgt.operation_names:
+            return 0.0
+        ip = tgt["sx"].get((q,))
+        return ip.error if ip is not None and ip.error is not None else 1.0
+
     def e2(a, b):
         ip = tgt[twoq].get((a, b)) or tgt[twoq].get((b, a))
         return ip.error if ip is not None and ip.error is not None else 1.0
 
+    def good(q):
+        return ro(q) < max_readout and e1(q) < max_1q
+
+    def neighbors(q):
+        return [n for n in set(cmap.neighbors(q)) if good(n) and e2(q, n) < max_2q]
+
     best, best_score = None, float("inf")
     for s in range(backend.num_qubits):
-        nb = sorted(set(cmap.neighbors(s)), key=lambda n: ro(n) + e2(s, n))
+        if not good(s):
+            continue
+        nb = sorted(neighbors(s), key=lambda n: ro(n) + e2(s, n))
         if len(nb) < 2:
             continue
         score = ro(s) + sum(ro(n) + e2(s, n) for n in nb[:2])
         if score < best_score:
             best, best_score = s, score
+    if best is None:
+        raise RuntimeError("no working qubit with two working neighbours on this backend")
     patch, frontier = [best], [best]
     while len(patch) < size and frontier:
         nxt = []
         for q in frontier:
-            cand = sorted((n for n in set(cmap.neighbors(q)) if n not in patch),
+            cand = sorted((n for n in neighbors(q) if n not in patch),
                           key=lambda n: ro(n) + e2(q, n))
             for n in cand:
                 if n not in patch and len(patch) < size:
                     patch.append(n)
                     nxt.append(n)
         frontier = nxt
+    if len(patch) < size:
+        raise RuntimeError(f"only {len(patch)} working connected qubits around q{best}")
     return patch
 
 

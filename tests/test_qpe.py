@@ -195,6 +195,31 @@ def test_readout_from_cal_twice_recovers_mid_circuit_errors():
     assert abs(ro_q.p10[0] - term10[28]) < tol and abs(ro_q.p10[1] - term10[36]) < tol
 
 
+def test_choose_patch_skips_broken_qubits_and_couplers():
+    """ibm_fez on 2026-12-17 reported q72 with sx/CZ errors 1.0; it must not be used."""
+    from qiskit_ibm_runtime.fake_provider import FakeFez
+    from qpe.runner import choose_patch
+    be = FakeFez()
+    before = choose_patch(be)
+    tgt, bad = be.target, before[3]
+    tgt["sx"][(bad,)].error = 1.0
+    tgt["measure"][(bad,)].error = 0.3
+    for edge in list(tgt["cz"]):
+        if bad in edge:
+            tgt["cz"][edge].error = 1.0
+    after = choose_patch(be)
+    assert bad not in after and len(after) == 7
+    # a broken coupler between two good qubits is not used to grow the patch
+    # (patch[1] is a direct neighbour of the system qubit patch[0])
+    a, b = after[0], after[1]
+    for edge in ((a, b), (b, a)):
+        if edge in tgt["cz"]:
+            tgt["cz"][edge].error = 1.0
+    again = choose_patch(be)
+    if again[0] == a:
+        assert again[1] != b
+
+
 def test_split_counts_preserves_shots():
     h = np.array([5, 0, 17, 3, 25, 0, 0, 10])
     parts = D.split_counts(h, 6, np.random.default_rng(0))
