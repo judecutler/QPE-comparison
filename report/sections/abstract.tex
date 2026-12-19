@@ -1,13 +1,13 @@
 % Written by the authors (2026-12-18).
-In this paper, we dive into Quantum phase estimation (QPE) and its two forms: the
-overall mediocre ``standard method,'' which uses $t$ ancilla qubits and an inverse
-quantum Fourier transform, and the stupendour ``iterative QPE,'' which uses one
-ancilla, mid-circuit measurement and classical feed-forward. Our mission is to compare
-their accuracy for $t = 2, \dots, 6$ bits in three settings. 1. noiseless simulation
-2. simulation with the noise models of three IBM Heron devices 3. the real
+In this paper, we explore Quantum phase estimation (QPE) and its two forms: the
+overall-mediocre standard method, which uses $t$ ancilla qubits and an inverse quantum
+Fourier transform, and the stupendous iterative QPE, which uses one ancilla,
+mid-circuit measurement and classical feed-forward. Our quest is to compare their
+accuracy for $t = 2, \dots, 6$ bits in three settings. 1. noiseless simulation 2.
+simulation with the noise models of three IBM Heron devices 3. the real
 \texttt{ibm\_fez} processor. With device noise, and on hardware, iterative QPE is more
-accurate. On \texttt{ibm\_fez} it finds an exactly representable 6-bit phase with
-probability 0.77, whereas standard QPE only got a shameful 0.49. Standard QPE loses
-mainly to two-qubit gate errors, iterative QPE to the waiting time during its
+accurate. On \texttt{ibm\_fez} it found an exactly representable 6-bit phase with
+probability 0.77, whereas standard QPE only got a shameful 0.49. Standard QPE mostly
+falls victim to two-qubit gate errors, iterative QPE to the waiting time during its
 mid-circuit measurements. A first hardware run, which used a qubit that IBM had
 reported as broken, shows how much the comparison depends on qubit choice.
