@@ -1,4 +1,29 @@
 \section{Conclusion}\label{sec:conclusion}
-\todo{W6. Answer the question. Limitations: toy $U$; exact eigenstate; one device and
-one day; transpiler randomness; mirror ambiguity (Part B). Pitfalls we hit: Aer batching
-bug; no scheduling with control flow. Next steps.}
+% DRAFT by an AI agent (2026-12-18); humans must check it and add their own view.
+On current IBM hardware, iterative QPE is the more accurate way to read out a phase
+with 3 to 6 bits. At $t=6$ it needs six to nine times fewer two-qubit gates than
+standard QPE (12 vs.\ about 70 on the \texttt{ibm\_torino} model, 11 vs.\ 95 on
+\texttt{ibm\_fez}), and that outweighs the extra decoherence while it waits for
+mid-circuit measurements. Simulation with device noise models predicted this ranking
+correctly, but only after we added the idle noise that Qiskit leaves out for dynamic
+circuits; even then the digital twin of the hardware run was too optimistic by 0.05 to
+0.08 in success probability.
+
+\paragraph{Limitations.}
+$U$ is a single-qubit phase gate with a perfectly prepared eigenstate, so the
+controlled powers are cheap; for a realistic $U$ the gate count of every round grows,
+and the balance may change. We ran one device on one day; repeating a run moved values
+by up to 0.03. The feed-forward latency in our idle-noise model is assumed, not
+measured. Transpiler randomness changes standard QPE's gate count by a few gates.
+
+\paragraph{What went wrong.}
+Our first hardware run placed standard QPE on a qubit that IBM's own calibration listed
+as broken, and its accuracy collapsed (0.08 at $t=6$). Our qubit selection had not
+checked for this. We also found that Qiskit Aer silently returns all-zero results for
+static circuits when they are simulated in one batch with dynamic circuits under a full
+device noise model, so we simulate them in separate batches.
+
+\paragraph{Next steps.}
+Repeat on a second device and on several days; use a harder $U$; measure the
+feed-forward latency instead of assuming it; and try decoders that use the whole output
+histogram instead of only its highest bar.

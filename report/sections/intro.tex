@@ -1,6 +1,27 @@
 \section{Introduction}\label{sec:intro}
-\todo{W6. QPE as the core of Shor's algorithm (Lecture 7). Standard QPE needs $t$
-ancillas and an inverse QFT; iterative QPE uses one ancilla, mid-circuit measurement and
-classical feed-forward. Question: which is more accurate on today's hardware? Related
-work (only papers a human has read, R1): what Córcoles et al.\ compared, so we do not
-overclaim. Contributions as a short list.}
+% DRAFT by an AI agent (2026-12-18); humans must check it and add citations ONLY for
+% papers a team member has read (AGENTS.md R1).
+Phase estimation is the core of Shor's algorithm and of many other quantum
+algorithms: given a unitary $U$ and an eigenstate $|u\rangle$ with
+$U|u\rangle = e^{2\pi i\varphi}|u\rangle$, it outputs a $t$-bit estimate of $\varphi$.
+The textbook circuit \todo{cite Nielsen \& Chuang \S5.2 after reading} needs $t$ ancilla
+qubits, controlled powers $U^{2^j}$ and an inverse quantum Fourier transform (QFT).
+Iterative QPE \todo{cite Kitaev / Dobšíček et al.\ only if read} needs a single ancilla.
+It measures one bit per round and uses the bits already measured to correct the next
+round, which relies on mid-circuit measurement and classical feed-forward. IBM's Heron
+processors now support both.
+
+The two forms trade different resources. Standard QPE needs more qubits and, on a
+device with nearest-neighbour coupling, many SWAP gates. Iterative QPE needs few gates
+but makes the remaining qubit wait while the ancilla is measured and the next
+correction is decided. Which of these costs more on today's hardware is an empirical
+question. \todo{related work: what Córcoles et al.\ 2021 compared, from R1 notes, so we
+do not overclaim.}
+
+\paragraph{Contributions.}
+(i) Implementations of both methods with matching conventions, tested against the
+exact output distribution. (ii) A comparison under the noise models of three IBM Heron
+devices, with an error budget, where we add the idle noise during mid-circuit
+measurement that Qiskit cannot schedule for dynamic circuits. (iii) A comparison on
+\texttt{ibm\_fez}, with a digital twin of each run built from that day's calibration
+data, and an account of a failed first run.

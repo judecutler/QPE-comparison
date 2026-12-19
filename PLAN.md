@@ -50,8 +50,14 @@ For each method and t = 2…6, at three phases per t (`exact`: representable wit
    **gate errors** (more qubits plus SWAPs), IPE to **waiting time** during mid-circuit
    measurements. We added that waiting-time noise to the simulator ourselves, because
    Qiskit's scheduler can't add it to circuits with feed-forward.
-3. **Real IBM hardware.** *Status: code ready and rehearsed offline; **waiting for a
-   human to run it** (see A.4).*
+3. **Real IBM hardware.** *Status: done ✅ on `ibm_fez` (2026-12-17,
+   `results/hw_ibm_fez_20261217_152332_*`).* IPE beats standard QPE on hardware too:
+   exact phase P(correct) at t = 6 is 0.77 vs 0.49; gaps larger than the ≈ 0.03
+   run-to-run drift for exact t ≥ 3, third t ≥ 4, half-bin t = 4, 6; tie at t = 2. The
+   idle-aware digital twin predicts IPE better than the plain twin (RMS 0.059 vs 0.095),
+   but both twins are optimistic for both methods (+0.05 to +0.08). A first run
+   (`..._150813_*`) put standard QPE on qubit 72, which IBM listed as broken; fixed in
+   `choose_patch` (S7) and reported as a limitation.
 
 ### A.4 Hardware run (human-only steps)
 Only a human with an IBM Quantum account can do these. Agents must never submit jobs
