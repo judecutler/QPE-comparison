@@ -1,40 +1,42 @@
 \section{Background}\label{sec:background}
-% DRAFT by an AI agent (2026-12-18). AGENTS.md W2: a HUMAN must re-derive the IPE
-% correction angles and the semiclassical equivalence by hand before this is final.
+% DRAFT by an AI agent (2026-12-18), deslopped 2026-12-18. AGENTS.md W2: a HUMAN must
+% re-derive the IPE correction angles and the semiclassical equivalence by hand.
 \subsection{Standard QPE}
-We follow the textbook presentation~\cite{nielsen2010,cleve1998}. Let $T=2^t$. Ancilla $j$ ($j=0,\dots,t-1$) controls $U^{2^j}$, so after the controlled
-powers the ancillas hold $T^{-1/2}\sum_{k=0}^{T-1} e^{2\pi i k\varphi}|k\rangle$. The
-inverse QFT maps this to $\sum_x a_x|x\rangle$ with
-$a_x = \frac{1}{T}\sum_{k} e^{2\pi i k(\varphi - x/T)}$, so with $\delta=\varphi-x/T$
+We follow the textbook presentation~\cite{nielsen2010,cleve1998}. Let $T=2^t$. Ancilla
+$j$ ($j=0,\dots,t-1$) controls $U^{2^j}$, so after the controlled powers the ancillas
+hold $T^{-1/2}\sum_{k=0}^{T-1} e^{2\pi i k\varphi}|k\rangle$. The inverse QFT maps this
+to $\sum_x a_x|x\rangle$ with $a_x = \frac{1}{T}\sum_{k} e^{2\pi i k(\varphi - x/T)}$,
+so with $\delta=\varphi-x/T$
 \begin{equation}
 P(x) = \frac{\sin^2(\pi T\delta)}{T^2\sin^2(\pi\delta)} .
 \end{equation}
 If $\varphi=x/T$ exactly, $P(x)=1$. Otherwise the nearest grid point has
-$|\delta|\le 1/(2T)$ and, using $\sin(\pi T\delta)\ge 2T|\delta|$ and
-$\sin(\pi\delta)\le\pi|\delta|$, $P(x)\ge 4/\pi^2\approx 0.405$, with equality in the
-limit when $\varphi$ lies halfway between grid points.
+$|\delta|\le 1/(2T)$, and $\sin(\pi T\delta)\ge 2T|\delta|$ with
+$\sin(\pi\delta)\le\pi|\delta|$ give $P(x)\ge 4/\pi^2\approx 0.405$. Equality holds in
+the limit where $\varphi$ lies halfway between grid points.
 
 \subsection{Iterative QPE}
-Phase estimation goes back to Kitaev~\cite{kitaev1995}; the single-ancilla iterative
-form we use is that of Dobšíček et al.~\cite{dobsicek2007}. Write $\varphi = 0.\varphi_1\varphi_2\dots\varphi_t$ in binary. Then
-$2^j\varphi \equiv 0.\varphi_{j+1}\varphi_{j+2}\dots\varphi_t \pmod 1$. Round $j$
-runs $j=t-1,t-2,\dots,0$ on one ancilla: prepare $|+\rangle$, apply controlled-$U^{2^j}$,
-which puts the relative phase $2\pi\,0.\varphi_{j+1}\varphi_{j+2}\dots\varphi_t$ on
-$|1\rangle$, then remove the part already known from earlier rounds with
-a phase rotation by $-2\pi\,0.0\varphi_{j+2}\dots\varphi_t$, i.e.\ by
-$-2\pi/2^{\,l-j+1}$ for each earlier round $l>j$ whose bit was 1. The ancilla is then
-in $(|0\rangle+e^{i\pi\varphi_{j+1}}|1\rangle)/\sqrt2$, and a Hadamard and measurement
-return $\varphi_{j+1}$ with certainty when $\varphi$ has $t$ bits. The ancilla is reset
-and reused.
+Phase estimation goes back to Kitaev~\cite{kitaev1995}; we use the single-ancilla
+iterative form of Dobšíček et al.~\cite{dobsicek2007}. Write
+$\varphi = 0.\varphi_1\varphi_2\dots\varphi_t$ in binary, so
+$2^j\varphi \equiv 0.\varphi_{j+1}\varphi_{j+2}\dots\varphi_t \pmod 1$. Rounds
+$j=t-1,t-2,\dots,0$ run on one ancilla. Each prepares $|+\rangle$ and applies
+controlled-$U^{2^j}$, which puts the relative phase
+$2\pi\,0.\varphi_{j+1}\varphi_{j+2}\dots\varphi_t$ on $|1\rangle$. A phase rotation by
+$-2\pi\,0.0\varphi_{j+2}\dots\varphi_t$ then removes the part known from earlier rounds:
+$-2\pi/2^{\,l-j+1}$ for each earlier round $l>j$ whose bit was 1. The ancilla is left in
+$(|0\rangle+e^{i\pi\varphi_{j+1}}|1\rangle)/\sqrt2$, and a Hadamard and measurement
+return $\varphi_{j+1}$ with certainty when $\varphi$ has $t$ bits. The ancilla is then
+reset and reused.
 
 \subsection{Why the two are equivalent}
 The argument is Griffiths and Niu's semiclassical Fourier transform~\cite{griffiths1996}.
-A controlled gate followed by measuring its control in the computational basis equals
-measuring the control first and then applying the gate if the outcome is 1: with
+Applying a controlled gate and then measuring its control in the computational basis
+equals measuring the control first and applying the gate if the outcome is 1: with
 $C(V)=|0\rangle\langle 0|\otimes I+|1\rangle\langle 1|\otimes V$ and projectors
-$\Pi_m=|m\rangle\langle m|$, $(\Pi_m\otimes I)\,C(V)=\Pi_m\otimes V^m$. In the inverse
-QFT every controlled rotation has a control that is measured afterwards and not used
-again, so each can be replaced by a classically controlled rotation. Measuring each
-ancilla as soon as its last gate is done then needs only one ancilla at a time, which
-gives iterative QPE with the correction angles above. Without noise, the two methods
-therefore have the same output distribution.
+$\Pi_m=|m\rangle\langle m|$, $(\Pi_m\otimes I)\,C(V)=\Pi_m\otimes V^m$. Every controlled
+rotation in the inverse QFT has a control that is measured afterwards and not used
+again, so each can become a classically controlled rotation. Measuring each ancilla as
+soon as its last gate is done then needs only one ancilla at a time, which gives
+iterative QPE with the correction angles above. Without noise, the two methods have the
+same output distribution.

@@ -22,18 +22,28 @@ from qpe import circuits, theory  # noqa: E402
 from qpe.experiments import FIGURES, RESULTS, phases_for  # noqa: E402
 
 # Fixed categorical order (method identity never changes colour between figures).
-COLOR = {"qpe": "#257de0", "ipe": "#f47230", "hqpe2": "#00b894", "hqpe3": "#f2a600"}
+# Paper palette: iterative QPE violet, standard QPE orange (validated with the dataviz
+# skill's palette checker: CVD dE 32, normal dE 37; orange is low-contrast on white, so
+# every series also has its own marker and a legend). Neutrals for everything else.
+COLOR = {"qpe": "#f47230", "ipe": "#6a4ce2", "hqpe2": "#00b894", "hqpe3": "#f2a600"}
+PAPER = ("qpe", "ipe")          # methods shown in report figures
 MARKER = {"qpe": "o", "ipe": "s", "hqpe2": "^", "hqpe3": "D"}
-NAME = {"qpe": "Standard QPE (QFT)", "ipe": "Iterative QPE", "hqpe2": "Hybrid, m=2",
+NAME = {"qpe": "standard QPE", "ipe": "iterative QPE", "hqpe2": "Hybrid, m=2",
         "hqpe3": "Hybrid, m=3"}
-INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
+INK, INK2, GRID = "#191919", "#666666", "#ececec"
+THEORY = "#d4cdee"              # pale violet-grey for theory bars / reference lines
 DIVERGING = LinearSegmentedColormap.from_list("bluegrayred", ["#1757ac", "#efefef", "#c62f30"])
 
 plt.rcParams.update({
-    "font.size": 9, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2,
-    "ytick.color": INK2, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6,
+    "font.size": 7.5, "axes.titlesize": 7.5, "axes.labelsize": 7.5, "legend.fontsize": 6.5,
+    "xtick.labelsize": 6.5, "ytick.labelsize": 6.5, "axes.titlepad": 4,
+    "axes.edgecolor": "#b0b0b0", "axes.linewidth": 0.6, "axes.labelcolor": INK,
+    "xtick.color": INK2, "ytick.color": INK2, "xtick.major.size": 2.5, "ytick.major.size": 2.5,
+    "xtick.major.width": 0.6, "ytick.major.width": 0.6,
+    "axes.grid": True, "axes.axisbelow": True, "grid.color": GRID, "grid.linewidth": 0.5,
     "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False,
-    "lines.linewidth": 2, "lines.markersize": 6, "figure.dpi": 150, "savefig.bbox": "tight",
+    "lines.linewidth": 1.6, "lines.markersize": 4.5, "figure.dpi": 200,
+    "savefig.bbox": "tight", "savefig.pad_inches": 0.02, "font.family": "DejaVu Sans",
 })
 
 
@@ -64,27 +74,28 @@ def fig_circuits():
 
 
 def fig_noiseless():
-    df = table("noiseless")
+    import json
+    from qpe import analysis
+    recs = json.loads((RESULTS / "noiseless.json").read_text())
     t = 4
-    fig, axes = plt.subplots(1, 3, figsize=(9, 2.6), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(6.6, 1.75), sharey=True)
     for ax, pname in zip(axes, ("exact", "third", "halfbin")):
         phi = phases_for(t)[pname]
-        ideal = theory.ideal_distribution(phi, t)
         x = np.arange(2**t)
-        ax.bar(x, ideal, color="#d9d9d9", width=0.85, label="Theory (Fejér kernel)")
-        for k, m in enumerate(("qpe", "ipe", "hqpe2", "hqpe3")):
-            r = df[(df.method == m) & (df.t == t) & (df.phase_name == pname)]
-            if len(r):
-                from qpe import analysis
-                rec = [x for x in __import__("json").loads((RESULTS / "noiseless.json").read_text())
-                       if x["method"] == m and x["t"] == t and x["phase_name"] == pname][0]
-                p = analysis.counts_to_dist(rec["counts"], t)
-                ax.plot(x + (k - 1.5) * 0.18, p, ls="none", marker=MARKER[m], color=COLOR[m],
-                        ms=4, label=NAME[m])
-        ax.set_title(f"φ = {phi:.4f} ({pname})", color=INK)
-        ax.set_xlabel("measured integer x  (estimate x/16)")
+        ax.bar(x, theory.ideal_distribution(phi, t), color=THEORY, width=0.8,
+               label="theory (Eq. 1)")
+        for k, m in enumerate(PAPER):
+            rec = [r for r in recs if r["method"] == m and r["t"] == t and r["phase_name"] == pname][0]
+            p = analysis.counts_to_dist(rec["counts"], t)
+            ax.plot(x + (k - 0.5) * 0.3, p, ls="none", marker=MARKER[m], color=COLOR[m], ms=3,
+                    label=NAME[m])
+        ax.set_title({"exact": f"exact phase (φ = {phi:.4f})", "third": "φ = 1/3",
+                      "halfbin": f"half-bin phase (φ = {phi:.4f})"}[pname], color=INK)
+        ax.set_xlabel("outcome x")
+        ax.set_xticks([0, 4, 8, 12, 15])
+        ax.grid(axis="x", visible=False)
     axes[0].set_ylabel("probability")
-    axes[0].legend(loc="upper left", fontsize=7)
+    axes[0].legend(loc="upper left")
     save(fig, "noiseless_t4")
 
 
@@ -92,22 +103,19 @@ def fig_resources():
     import pandas as pd
     import json
     d = pd.DataFrame(json.loads((RESULTS / "resources.json").read_text()))
-    d = d[d.backend == "fake_torino"]
-    d = d.sort_values("two_qubit_gates").groupby(["method", "t", "power_mode"]).first().reset_index()
-    fig, axes = plt.subplots(1, 3, figsize=(9, 2.6))
-    for ax, (col, lab) in zip(axes, [("n_qubits", "qubits used"),
-                                     ("two_qubit_gates", "two-qubit (CZ) gates"),
-                                     ("est_duration_us", "est. time per shot (µs)")]):
-        for m in ("qpe", "ipe", "hqpe2", "hqpe3"):
-            line(ax, d[d.power_mode == "native"], m, "t", col)
-            dd = d[(d.power_mode == "repeated") & (d.method == m)].sort_values("t")
-            if col != "n_qubits" and len(dd):
-                ax.plot(dd.t, dd[col], color=COLOR[m], ls=":", lw=1.2)
-        ax.set_xlabel("bits of precision t")
+    d = d[(d.backend == "fake_torino") & (d.power_mode == "native")]
+    g = d.groupby(["method", "t"])[["n_qubits", "two_qubit_gates", "est_duration_us"]].mean().reset_index()
+    fig, axes = plt.subplots(1, 3, figsize=(6.6, 1.7))
+    for ax, (col, lab) in zip(axes, [("n_qubits", "qubits"),
+                                     ("two_qubit_gates", "two-qubit gates"),
+                                     ("est_duration_us", "time per shot (µs)")]):
+        for m in PAPER:
+            line(ax, g, m, "t", col)
+        ax.set_xlabel("bits t")
         ax.set_title(lab, color=INK)
-    axes[0].legend(fontsize=7)
-    axes[1].text(0.02, 0.97, "dotted: powers built by repetition", transform=axes[1].transAxes,
-                 va="top", fontsize=7, color=INK2)
+        ax.set_xticks(range(2, 7))
+        ax.set_ylim(bottom=0)
+    axes[0].legend(loc="upper left")
     save(fig, "resources_torino")
 
 
@@ -115,26 +123,25 @@ def fig_noisy():
     backs = [b for b in ("fake_torino", "fake_fez", "fake_marrakesh") if have(f"noisy_{b}")]
     if not backs:
         return
-    fig, axes = plt.subplots(2, len(backs), figsize=(3 * len(backs), 4.8), sharey=True,
-                             squeeze=False)
+    fig, axes = plt.subplots(1, len(backs), figsize=(4.4, 1.75), sharey=True, squeeze=False)
     for col, b in enumerate(backs):
+        ax = axes[0, col]
         df = table(f"noisy_{b}")
         df = df[(df.power_mode == "native") & (df.phase_name == "exact")]
-        for row, idle in enumerate((False, True)):
-            ax = axes[row, col]
-            tgt = f"noisy:{b}" + (":idle" if idle else "")
-            for m in ("qpe", "ipe", "hqpe2", "hqpe3"):
-                line(ax, df[df.target == tgt], m, "t", "p_success")
-            ax.set_title(f"{b.replace('fake_', 'ibm_')} model" + (" + idle" if idle else ""),
-                         color=INK, fontsize=9)
-            ax.set_ylim(0.5, 1.01)
-            if row == 1:
-                ax.set_xlabel("bits of precision t")
-        axes[0, col].set_xticks(range(2, 7))
-    axes[0, 0].set_ylabel("P(correct), exact phase")
-    axes[1, 0].set_ylabel("P(correct), exact phase")
-    axes[0, 0].legend(fontsize=7, loc="lower left")
-    fig.subplots_adjust(hspace=0.45)
+        for m in PAPER:
+            d0 = df[(df.target == f"noisy:{b}") & (df.method == m)].sort_values("t")
+            ax.plot(d0.t, d0.p_success, color=COLOR[m], ls="--", lw=1, alpha=0.45)
+            line(ax, df[df.target == f"noisy:{b}:idle"], m, "t", "p_success")
+        ax.set_title(b.replace("fake_", "ibm_") + " model", color=INK)
+        ax.set_ylim(0.5, 1.01)
+        ax.set_xticks(range(2, 7))
+        ax.set_xlabel("bits t")
+    axes[0, 0].set_ylabel("P(correct)")
+    from matplotlib.lines import Line2D
+    h, l = axes[0, 0].get_legend_handles_labels()
+    h.append(Line2D([], [], color=INK2, ls="--", lw=1, alpha=0.6))
+    l.append("no idle noise")
+    axes[0, -1].legend(h, l, loc="lower left")
     save(fig, "noisy_success")
 
 
@@ -143,17 +150,17 @@ def fig_ablation(backend="fake_torino"):
         return
     df = table(f"ablation_{backend}")
     df = df[(df.phase_name == "exact") & (df.t == 6)]
-    order = ["readout_only", "gate_only", "idle_only", "no_readout", "full"]
-    labels = ["readout\nonly", "gates\nonly", "idle\nonly", "all but\nreadout", "full\nmodel"]
-    fig, ax = plt.subplots(figsize=(5.5, 2.6))
-    w = 0.2
-    for k, m in enumerate(("qpe", "ipe", "hqpe2", "hqpe3")):
+    order = ["readout_only", "gate_only", "idle_only", "full"]
+    labels = ["readout", "gates", "idle", "all"]
+    fig, ax = plt.subplots(figsize=(2.1, 1.75))
+    w = 0.36
+    for k, m in enumerate(PAPER):
         vals = [1 - df[(df.ablation == a) & (df.method == m)].p_success.mean() for a in order]
-        ax.bar(np.arange(len(order)) + (k - 1.5) * w, vals, width=w - 0.02, color=COLOR[m],
+        ax.bar(np.arange(len(order)) + (k - 0.5) * w, vals, width=w - 0.04, color=COLOR[m],
                label=NAME[m])
     ax.set_xticks(range(len(order)), labels)
-    ax.set_ylabel("P(wrong answer), t = 6")
-    ax.legend(fontsize=7)
+    ax.set_title("error budget, t = 6", color=INK)
+    ax.set_ylabel("P(wrong)")
     ax.grid(axis="x", visible=False)
     save(fig, f"ablation_{backend}")
 
@@ -406,27 +413,27 @@ def fig_hardware(name: str | None = None):
                                                                r["shots"])
     phases = ("exact", "third", "halfbin")
     ts = sorted({k[1] for k in hw})
-    fig, axes = plt.subplots(1, 4, figsize=(11, 2.8))
+    fig, axes = plt.subplots(1, 4, figsize=(6.8, 1.85))
     for ax, pname in zip(axes[:3], phases):
         ax.plot(ts, [hw and theory.success_probability(theory.ideal_distribution(phases_for(t)[pname], t),
                                                          phases_for(t)[pname], t) for t in ts],
-                color=INK2, lw=1, ls="-", marker="_", ms=10, label="noiseless theory")
+                color="#9a9a9a", lw=0.9, ls="-", label="noiseless theory")
         for m in ("qpe", "ipe"):
             for lab, data, ls in sources:
                 if data:
                     ax.plot(ts, [data[(m, t, pname)][0].p_success for t in ts], color=COLOR[m],
-                            ls=ls, lw=1.2, alpha=0.8)
+                            ls=ls, lw=0.9, alpha=0.7)
             if sim:
                 ax.plot(ts, [sim[(m, t, pname)][0].p_success for t in ts if (m, t, pname) in sim],
-                        color=COLOR[m], ls="none", marker="x", ms=5, alpha=0.8)
+                        color=COLOR[m], ls="none", marker="x", ms=3.5, mew=0.8, alpha=0.8)
             ps = np.array([hw[(m, t, pname)][0].p_success for t in ts])
             ns = np.array([hw[(m, t, pname)][1] for t in ts])
             ax.errorbar(ts, ps, yerr=np.sqrt(ps * (1 - ps) / ns), color=COLOR[m], marker=MARKER[m],
-                        lw=2, capsize=2, label=NAME[m])
-        phi_lab = "1/3" if pname == "third" else ("on grid" if pname == "exact" else "between grid pts")
-        ax.set_title(f"{pname} phase ({phi_lab})", color=INK, fontsize=8)
+                        lw=1.6, ms=3.5, capsize=1.5, elinewidth=0.8, label=NAME[m])
+        ax.set_title({"exact": "exact phase", "third": "φ = 1/3", "halfbin": "half-bin phase"}[pname],
+                     color=INK)
         ax.set_xticks(ts)
-        ax.set_xlabel("bits of precision t")
+        ax.set_xlabel("bits t")
         ax.set_ylim(0, 1.02)
     axes[0].set_ylabel("P(correct)")
     ax = axes[3]
@@ -434,26 +441,27 @@ def fig_hardware(name: str | None = None):
         for lab, data, ls in [("hardware", hw, "-")] + sources:
             if data:
                 ax.plot(ts, [np.mean([data[(m, t, p)][0].mean_error_if_wrong * 2**t for p in phases])
-                             for t in ts], color=COLOR[m], ls=ls, lw=2 if ls == "-" else 1.2,
+                             for t in ts], color=COLOR[m], ls=ls, lw=1.6 if ls == "-" else 0.9, ms=3.5,
                         marker=MARKER[m] if ls == "-" else None)
-    ax.set_title("error when wrong (avg of 3 phases)", color=INK, fontsize=8)
+    ax.set_title("error when wrong", color=INK)
     ax.set_ylabel("grid steps")
-    ax.set_xlabel("bits of precision t")
+    ax.set_xlabel("bits t")
     ax.set_xticks(ts)
     from matplotlib.lines import Line2D
     handles, labels = axes[0].get_legend_handles_labels()
-    handles += [Line2D([], [], color=INK2, ls="--", lw=1.2), Line2D([], [], color=INK2, ls=":", lw=1.2)]
-    labels += ["twin + idle noise", "twin (no idle)"]
+    handles += [Line2D([], [], color=INK2, ls="--", lw=0.9), Line2D([], [], color=INK2, ls=":", lw=0.9)]
+    labels += ["twin + idle", "twin, no idle"]
     if sim:
         handles.append(Line2D([], [], color=INK2, ls="none", marker="x"))
-        labels.append(f"Aer sim ({fake} model + idle)")
-    fig.legend(handles, labels, loc="lower center", ncol=len(labels), fontsize=7,
-               bbox_to_anchor=(0.5, -0.1))
+        labels.append("stored-model sim")
+    fig.legend(handles, labels, loc="lower center", ncol=len(labels),
+               bbox_to_anchor=(0.5, -0.24), handlelength=1.8, columnspacing=1.2)
     title = f"{backend}, {man['stamp']}, {man['shots']} shots"
     if dry:
         title = "DRY RUN on fake device (not hardware): " + title
-    fig.suptitle(title, color="#c62f30" if dry else INK, fontsize=9, y=1.03)
-    fig.subplots_adjust(wspace=0.35)
+    if dry:
+        fig.suptitle(title, color="#c62f30", fontsize=8, y=1.06)
+    fig.subplots_adjust(wspace=0.38)
     save(fig, f"hardware_{backend}" + ("_dryrun" if dry else ""))
 
 

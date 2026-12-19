@@ -1,30 +1,29 @@
 \section{Introduction}\label{sec:intro}
-% DRAFT by an AI agent (2026-12-18); humans must check it. Citations: team read all
-% refs.bib entries (2026-12-18).
+% DRAFT by an AI agent (2026-12-18), deslopped 2026-12-18; humans must check it.
+% Citations: team read all refs.bib entries (2026-12-18).
 Phase estimation is the core of Shor's algorithm and of many other quantum
 algorithms: given a unitary $U$ and an eigenstate $|u\rangle$ with
 $U|u\rangle = e^{2\pi i\varphi}|u\rangle$, it outputs a $t$-bit estimate of $\varphi$.
-The textbook circuit~\cite{nielsen2010,cleve1998} needs $t$ ancilla
-qubits, controlled powers $U^{2^j}$ and an inverse quantum Fourier transform (QFT).
-Iterative QPE~\cite{kitaev1995,dobsicek2007} needs a single ancilla.
-It measures one bit per round and uses the bits already measured to correct the next
-round, which relies on mid-circuit measurement and classical feed-forward. IBM's Heron
-processors now support both.
+The textbook circuit~\cite{nielsen2010,cleve1998} needs $t$ ancilla qubits, controlled
+powers $U^{2^j}$ and an inverse quantum Fourier transform (QFT).
+Iterative QPE~\cite{kitaev1995,dobsicek2007} needs one ancilla. It measures one bit per
+round and uses the bits already measured to correct the next round, which takes
+mid-circuit measurement and classical feed-forward. IBM's Heron processors support both.
 
-The two forms trade different resources. Standard QPE needs more qubits and, on a
-device with nearest-neighbour coupling, many SWAP gates. Iterative QPE needs few gates
-but makes the remaining qubit wait while the ancilla is measured and the next
-correction is decided. Which of these costs more on today's hardware is an empirical
-question. Córcoles et al.~\cite{corcoles2021} ran the adaptive, dynamic-circuit version
+The two forms pay in different currencies. Standard QPE needs more qubits and, with
+nearest-neighbour coupling, many SWAP gates. % [CHECK: add value] (no SWAP count is given anywhere in the paper)
+Iterative QPE needs few gates, but the system qubit waits while the ancilla is measured
+and the next correction is decided. We measure which cost is larger on current
+hardware. Córcoles et al.~\cite{corcoles2021} ran the adaptive, dynamic-circuit version
 of iterative QPE on IBM hardware and compared it with a non-adaptive implementation of
 the same algorithm that replaces feed-forward by classical post-processing. We instead
 compare iterative QPE with the standard multi-ancilla circuit, for $t=2$ to 6, under
 three device noise models and on current Heron hardware.
 
 \paragraph{Contributions.}
-(i) Implementations of both methods with matching conventions, tested against the
-exact output distribution. (ii) A comparison under the noise models of three IBM Heron
-devices, with an error budget, where we add the idle noise during mid-circuit
-measurement that Qiskit cannot schedule for dynamic circuits. (iii) A comparison on
+(i)~Implementations of both methods with matching conventions, tested against the exact
+output distribution. (ii)~A comparison under the noise models of three IBM Heron
+devices, with an error budget. Here we add the idle noise during mid-circuit
+measurement, which Qiskit cannot schedule for dynamic circuits. (iii)~A comparison on
 \texttt{ibm\_fez}, with a digital twin of each run built from that day's calibration
 data, and an account of a failed first run.

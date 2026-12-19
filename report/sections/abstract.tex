@@ -1,12 +1,13 @@
-% DRAFT by an AI agent (2026-12-18); a human must check it. Numbers from results/.
-Quantum phase estimation (QPE) comes in two forms: the standard circuit, which uses $t$
-ancilla qubits and an inverse quantum Fourier transform, and iterative QPE, which uses
-one ancilla, mid-circuit measurement and classical feed-forward. We compare their
-accuracy for $t=2,\dots,6$ bits in three settings: noiseless simulation, simulation with
-the noise models of three IBM Heron devices, and the real \texttt{ibm\_fez} processor.
-Both match theory without noise. With device noise, and on hardware, iterative QPE is
-more accurate from $t=3$ on: on \texttt{ibm\_fez} it finds an exactly representable
+% DRAFT by an AI agent (2026-12-18), deslopped 2026-12-18; a human must check it.
+% Numbers from results/.
+Quantum phase estimation (QPE) has two common forms. The standard circuit uses $t$
+ancilla qubits and an inverse quantum Fourier transform; iterative QPE uses one
+ancilla, mid-circuit measurement and classical feed-forward. We compare their accuracy
+for $t=2,\dots,6$ bits in noiseless simulation, in simulation with the noise models of
+three IBM Heron devices, and on the \texttt{ibm\_fez} processor. Both match theory
+without noise. With device noise and on hardware, iterative QPE is more accurate for
+the exact phase from $t=3$ on: on \texttt{ibm\_fez} it finds an exactly representable
 6-bit phase with probability 0.77, against 0.49 for standard QPE. Standard QPE loses
 mainly to two-qubit gate errors, iterative QPE to the waiting time during its
-mid-circuit measurements. A first hardware run, which used a qubit that IBM had
-reported as broken, shows how much the comparison depends on qubit choice.
+mid-circuit measurements. A first hardware run, which used a qubit IBM had reported as
+broken, shows how much the comparison depends on qubit choice.

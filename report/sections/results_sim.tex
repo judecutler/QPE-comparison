@@ -1,69 +1,63 @@
 \section{Results: simulation}\label{sec:results-sim}
-% DRAFT by an AI agent (2026-12-18); a human must check it. Numbers: results/noiseless,
-% resources, noisy_fake_{torino,fez,marrakesh}, ablation_fake_torino (.json), computed
-% with qpe.analysis / scripts/tables.py.
+% DRAFT by an AI agent (2026-12-18), deslopped 2026-12-18; a human must check it.
+% Numbers: results/noiseless, resources, noisy_fake_{torino,fez,marrakesh},
+% ablation_fake_torino (.json), computed with qpe.analysis / scripts/tables.py.
 \paragraph{Noiseless.}
 Both methods reproduce Eq.~(1) (Fig.~\ref{fig:noiseless}). Over all 51 noiseless runs
 the largest TVD to theory is 0.027 (standard QPE, $t=6$), below the 99th percentile
-(0.034) of the TVD that 4000-shot sampling of the exact distribution produces by
-itself. So the implementations agree with theory, including the feed-forward logic.
+(0.034) of the TVD that 4000-shot sampling of the exact distribution produces on its
+own. The implementations, including the feed-forward logic, agree with theory.
 
 \paragraph{Circuit size.}
 Compiled for \texttt{ibm\_torino} and averaged over five transpiler seeds
 (Fig.~\ref{fig:resources}), standard QPE grows from 9 two-qubit gates on 3 qubits at
 $t=2$ to about 70 on 7 qubits at $t=6$, most of them from the inverse QFT and the SWAPs
 that routing adds. Iterative QPE needs $2t$ two-qubit gates on 2 qubits (12 at $t=6$),
-but its circuit takes far longer: 34\,\textmu s per shot at $t=6$ against 8\,\textmu s,
-because of the mid-circuit measurements and resets.
+but each shot takes 34\,\textmu s at $t=6$ against 8\,\textmu s, because of the
+mid-circuit measurements and resets.
 
 \paragraph{Device noise.}
-With the noise models of all three devices, iterative QPE is more accurate for every
-$t\ge3$ (Fig.~\ref{fig:noisy}, Table~\ref{tab:sim}). At $t=6$ and the exact phase, with
-idle noise, it finds the right answer with probability 0.84, 0.80 and 0.89 on the
-\texttt{ibm\_torino}, \texttt{ibm\_fez} and \texttt{ibm\_marrakesh} models, against
-0.60, 0.62 and 0.82 for standard QPE. Idle noise matters only for iterative QPE: it
-lowers its $t=6$ value by 0.07 to 0.14, and leaves standard QPE unchanged. Without it,
-the simulation would overstate iterative QPE's advantage.
+Under the noise models of all three devices, iterative QPE is more accurate for every
+$t\ge3$ (Fig.~\ref{fig:noisy}). At $t=6$ and the exact phase, with idle noise, it finds
+the right answer with probability 0.84, 0.80 and 0.89 on the \texttt{ibm\_torino},
+\texttt{ibm\_fez} and \texttt{ibm\_marrakesh} models, against 0.60, 0.62 and 0.82 for
+standard QPE. Idle noise affects only iterative QPE: it lowers its $t=6$ value by 0.07
+to 0.14 and leaves standard QPE unchanged. Leaving it out would overstate iterative
+QPE's advantage.
 
 \paragraph{Error budget.}
-Switching noise components on one at a time on the \texttt{ibm\_torino} model at $t=6$
-(Fig.~\ref{fig:ablation}): with gate errors only, standard QPE drops to 0.66 and
-iterative QPE to 0.95; with idle noise only, to 0.93 and 0.91; with readout error only,
-to 0.91 and 0.96. Standard QPE therefore loses mostly to gate errors, iterative QPE
-mostly to waiting time, as the circuit sizes suggest.
+With one noise component at a time on the \texttt{ibm\_torino} model at $t=6$
+(Fig.~\ref{fig:ablation}), gate errors alone take standard QPE to 0.66 and iterative QPE
+to 0.95; idle noise alone to 0.93 and 0.91; readout error alone to 0.91 and 0.96.
+Standard QPE loses mostly to gate errors, iterative QPE mostly to waiting time.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{noiseless_t4}
-  \caption{Noiseless Aer vs.\ theory for $t=4$.}
+  \caption{Noiseless simulation (markers) vs.\ theory (bars), $t=4$.}
   \label{fig:noiseless}
 \end{figure}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{resources_torino}
-  \caption{Compiled circuit size on the \texttt{ibm\_torino} model.}
+  \caption{Compiled circuit size on the \texttt{ibm\_torino} model, mean of five
+  transpiler seeds.}
   \label{fig:resources}
 \end{figure}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.75\linewidth]{noisy_success}
-  \caption{P(correct), exact phase, under three device noise models, without (top) and
-  with (bottom) idle noise.}
-  \label{fig:noisy}
-\end{figure}
-
-\begin{table}[t]
-  \centering\small
-  \caption{P(correct) in device-noise simulation (\texttt{ibm\_torino} model + idle).}
-  \label{tab:sim}
-  \maybetable{accuracy_sim_noisy_fake_torino}
-\end{table}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=0.6\linewidth]{ablation_fake_torino}
-  \caption{Error budget, $t=6$: noise components switched on one at a time.}
-  \label{fig:ablation}
+  \begin{minipage}[b]{0.665\linewidth}
+    \includegraphics[width=\linewidth]{noisy_success}
+    \caption{P(correct), exact phase, under three device noise models, with idle noise
+    (solid) and without (dashed).}
+    \label{fig:noisy}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.315\linewidth}
+    \includegraphics[width=\linewidth]{ablation_fake_torino}
+    \caption{Error budget on the \texttt{ibm\_torino} model, one noise component at a
+    time.}
+    \label{fig:ablation}
+  \end{minipage}
 \end{figure}

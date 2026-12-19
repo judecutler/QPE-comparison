@@ -189,6 +189,15 @@ parallel with it. Start W1–W4, R1, S1, S2 right away.
 
 ## 5. Log (newest first, one line per finished task or finding)
 
+* 2026-12-18 · Claude (agent) · Figures restyled (violet = iterative, orange = standard;
+  palette checked with the dataviz validator; hybrids removed from report figures;
+  smaller sizes; noisy figure now 1×3 with idle solid / no-idle dashed, error budget
+  beside it). Dropped Part B section and the sim accuracy table to fit 8 pages. Merged
+  Aodhfionn's W8 draft (82e5362) and fixed stale facts in it (34 tests, tasks incl.
+  analysis + drafts of every section, no extension refs). Deslopped every section;
+  facts/numbers/citations unchanged except abstract now says "for the exact phase"
+  (matches the data). Inline `% [CHECK]` comments: SWAP count (intro), "barely above
+  random" (hw), hand-derivation sentence in ai.tex (left commented until confirmed).
 * 2026-12-18 · Claude (agent) · Citations added after the team reported reading all refs:
   intro (N&C, Cleve et al., Kitaev, Dobšíček et al.; related-work sentence on Córcoles
   et al. 2021), background (N&C, Cleve, Kitaev, Dobšíček, Griffiths & Niu). `refs.bib`
