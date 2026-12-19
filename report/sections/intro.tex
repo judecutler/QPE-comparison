@@ -1,12 +1,12 @@
 \section{Introduction}\label{sec:intro}
-% DRAFT by an AI agent (2026-12-18); humans must check it and add citations ONLY for
-% papers a team member has read (AGENTS.md R1).
+% DRAFT by an AI agent (2026-12-18); humans must check it. Citations: team read all
+% refs.bib entries (2026-12-18).
 Phase estimation is the core of Shor's algorithm and of many other quantum
 algorithms: given a unitary $U$ and an eigenstate $|u\rangle$ with
 $U|u\rangle = e^{2\pi i\varphi}|u\rangle$, it outputs a $t$-bit estimate of $\varphi$.
-The textbook circuit \todo{cite Nielsen \& Chuang \S5.2 after reading} needs $t$ ancilla
+The textbook circuit~\cite{nielsen2010,cleve1998} needs $t$ ancilla
 qubits, controlled powers $U^{2^j}$ and an inverse quantum Fourier transform (QFT).
-Iterative QPE \todo{cite Kitaev / Dobšíček et al.\ only if read} needs a single ancilla.
+Iterative QPE~\cite{kitaev1995,dobsicek2007} needs a single ancilla.
 It measures one bit per round and uses the bits already measured to correct the next
 round, which relies on mid-circuit measurement and classical feed-forward. IBM's Heron
 processors now support both.
@@ -15,8 +15,11 @@ The two forms trade different resources. Standard QPE needs more qubits and, on 
 device with nearest-neighbour coupling, many SWAP gates. Iterative QPE needs few gates
 but makes the remaining qubit wait while the ancilla is measured and the next
 correction is decided. Which of these costs more on today's hardware is an empirical
-question. \todo{related work: what Córcoles et al.\ 2021 compared, from R1 notes, so we
-do not overclaim.}
+question. Córcoles et al.~\cite{corcoles2021} ran the adaptive, dynamic-circuit version
+of iterative QPE on IBM hardware and compared it with a non-adaptive implementation of
+the same algorithm that replaces feed-forward by classical post-processing. We instead
+compare iterative QPE with the standard multi-ancilla circuit, for $t=2$ to 6, under
+three device noise models and on current Heron hardware.
 
 \paragraph{Contributions.}
 (i) Implementations of both methods with matching conventions, tested against the

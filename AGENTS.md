@@ -152,7 +152,7 @@ files, so two people (or agents) can work at once. **Deps** must be `done` first
 
 | ID | Task | Deps | Done when | Status |
 |---|---|---|---|---|
-| R1 | Read the core references: Kitaev 1995; Griffiths & Niu 1996; Dobšíček et al. 2007; Córcoles et al. 2021; Nielsen & Chuang §5.2. Note what Córcoles et al. compared, so we don't overclaim | – | notes in `report/reading_notes.md`; `refs.bib` entries verified | todo |
+| R1 | Read the core references: Kitaev 1995; Griffiths & Niu 1996; Dobšíček et al. 2007; Córcoles et al. 2021; Nielsen & Chuang §5.2. Note what Córcoles et al. compared, so we don't overclaim | – | notes in `report/reading_notes.md`; `refs.bib` entries verified | read by the team (2026-12-18, human report); `refs.bib` verified and cited; `report/reading_notes.md` still to write |
 | R2 | *(Part B)* Read Koh, Koh & Thompson 2026 (does their protocol = our 3-vote baseline? fix the `repeat` docstring if not) and Jang et al. 2026 (what exactly is new in ours vs. theirs?) | – | positioning paragraph in reading notes | todo |
 | R3 | *(Part B, optional)* Skim Lin & Tong 2022, Ding & Lin 2023, Blunt et al. 2023 for the "fit the whole histogram" framing | – | 3–5 lines each in notes | todo |
 
@@ -189,6 +189,12 @@ parallel with it. Start W1–W4, R1, S1, S2 right away.
 
 ## 5. Log (newest first, one line per finished task or finding)
 
+* 2026-12-18 · Claude (agent) · Citations added after the team reported reading all refs:
+  intro (N&C, Cleve et al., Kitaev, Dobšíček et al.; related-work sentence on Córcoles
+  et al. 2021), background (N&C, Cleve, Kitaev, Dobšíček, Griffiths & Niu). `refs.bib`
+  metadata checked against arXiv/publisher listings (DOIs, full Córcoles author list);
+  unverifiable Cleve DOI left out. Restored the circuit figure dropped from methods.tex.
+  Report now 9 pages (floats spill); dropping Part B would bring it to ≤ 8.
 * 2026-12-18 · Claude (agent) · Drafted W2, W3, W4, W6 + abstract. W4 numbers:
   noiseless max TVD 0.027 (qpe t=6) < 99th pct of 4000-shot sampling TVD 0.034; torino
   2q gates qpe 9→~70, ipe 2t; t=6 exact w/ idle: IPE 0.84/0.80/0.89 vs QPE 0.60/0.62/0.82
