@@ -139,11 +139,11 @@ files, so two people (or agents) can work at once. **Deps** must be `done` first
 | ID | Task | Files | Deps | Done when | Status |
 |---|---|---|---|---|---|
 | W1 | Report skeleton: LaTeX `report/main.tex` with all sections from PLAN.md outline, figure includes, bib file | `report/main.tex`, `report/refs.bib` | – | compiles to PDF | done (2026-12-16) |
-| W2 | Background: QPE + Fejér kernel + 4/π² bound; IPE + semiclassical equivalence (short proof). **A human re-derives the IPE correction angles and the equivalence by hand** (needed for the AI statement's verification) | `report/sections/background.tex` | W1 | section written + derivation checked by a human | todo |
-| W3 | Methods: circuits (use `figures/circuit_*`), phases, metrics, noise models (why idle delays were added), shared qubit patch, hardware protocol | `report/sections/methods.tex` | W1 | written | todo |
-| W4 | Results (simulation): noiseless, resources, noisy + error budget (figs `noiseless_t4`, `resources_torino`, `noisy_success`, `ablation_fake_torino`) | `report/sections/results_sim.tex` | W1 | written; every number traceable to results/ | todo |
+| W2 | Background: QPE + Fejér kernel + 4/π² bound; IPE + semiclassical equivalence (short proof). **A human re-derives the IPE correction angles and the equivalence by hand** (needed for the AI statement's verification) | `report/sections/background.tex` | W1 | section written + derivation checked by a human | drafted by agent (2026-12-18) (human must still re-derive the IPE angles + equivalence by hand); **human must check** |
+| W3 | Methods: circuits (use `figures/circuit_*`), phases, metrics, noise models (why idle delays were added), shared qubit patch, hardware protocol | `report/sections/methods.tex` | W1 | written | drafted by agent (2026-12-18); **human must check** |
+| W4 | Results (simulation): noiseless, resources, noisy + error budget (figs `noiseless_t4`, `resources_torino`, `noisy_success`, `ablation_fake_torino`) | `report/sections/results_sim.tex` | W1 | written; every number traceable to results/ | drafted by agent (2026-12-18); **human must check** |
 | W5 | Results (hardware) | `report/sections/results_hw.tex` | S3 | written | drafted by agent (2026-12-17); **human must check every sentence**, then mark done |
-| W6 | Intro + related work + contributions; conclusion with limitations, dead ends, next steps | `report/sections/intro.tex`, `conclusion.tex` | R1 | written | todo |
+| W6 | Intro + related work + contributions; conclusion with limitations, dead ends, next steps | `report/sections/intro.tex`, `conclusion.tex` | R1 | written | drafted by agent (2026-12-18) (citations left as TODO until R1); **human must check** |
 | W7 | *(Part B)* Extension section: decoders + error injection, positioned against Koh et al. / Jang et al. | `report/sections/extension.tex` | R2, S5 or sim-only | written | todo |
 | W8 | **[HUMAN]** AI usage statement (tools, tasks, verification, 3–5 prompts) from `report/ai_log.md` | `report/sections/ai.tex` | – | written by a human | todo |
 | W9 | Final pass: 5–8 pages, all figures regenerate, tests pass, code link, `TeamXX_Final.pdf` | – | all | submitted | todo |
@@ -189,6 +189,13 @@ parallel with it. Start W1–W4, R1, S1, S2 right away.
 
 ## 5. Log (newest first, one line per finished task or finding)
 
+* 2026-12-18 · Claude (agent) · Drafted W2, W3, W4, W6 + abstract. W4 numbers:
+  noiseless max TVD 0.027 (qpe t=6) < 99th pct of 4000-shot sampling TVD 0.034; torino
+  2q gates qpe 9→~70, ipe 2t; t=6 exact w/ idle: IPE 0.84/0.80/0.89 vs QPE 0.60/0.62/0.82
+  (torino/fez/marrakesh); idle lowers IPE t=6 by 0.07–0.14, QPE unchanged; ablation t=6
+  torino gate-only 0.66/0.95, idle-only 0.93/0.91, readout-only 0.91/0.96 (QPE/IPE).
+  Report 8 pages. Left as TODO (human): citations (R1), team names, W5 twin-gap
+  sentence, extension section (Part B), AI statement (W8).
 * 2026-12-17 · Claude (agent) · S3 final + W5 draft, on H3b run `hw_ibm_fez_20261217_152332_*`
   (healthy patch; worst readout 0.035). Exact phase P(correct) t=2..6: IPE 0.985 0.909
   0.841 0.839 0.768; QPE 0.958 0.848 0.736 0.679 0.488. IPE−QPE: exact +0.03…+0.28;
